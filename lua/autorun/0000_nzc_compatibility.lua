@@ -107,7 +107,7 @@ function engine.ActiveGamemode()
     if uses_legacy_check(contents) then
         if not warned_sources[source] then
             warned_sources[source] = true
-            ErrorNoHalt(
+            print(
                 string.format(
                     "[nZC Compatibility] %s is checking for the 'nzombies' gamemode identifier directly. Contact the author and send them this guide: https://steamcommunity.com/sharedfiles/filedetails/?id=3772554459\n",
                     source
