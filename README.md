@@ -66,14 +66,22 @@ Server List → **nZombies Chronicles** → nZC
 #### Steps
 Follow these steps to ensure the gamemode mounts correctly.
 
-1.  **Download & Extract:** [Download the repository ZIP](../../archive/refs/heads/master-workshop.zip) and extract it to a temporary location.
-2.  **Locate the Root:** Open the extracted folder. You should see several directories such as `gamemodes` and `lua` all in one place.
-3.  **Move to Addons:** Move the folder containing those directories into your `garrysmod/addons/` folder. You can rename it `nzombies-chronicles`.
-4.  **Verify the File Structure:** Your directory tree **must** look like this for the assets to load:
-    * `garrysmod/addons/nzombies-chronicles/gamemodes/`
-    * `garrysmod/addons/nzombies-chronicles/lua/`
-5. Restart your game
-6. In the gamemodes selection on the bottom right, select **nZombies Chronicles**
+1.  **Download & Extract:** [Download the repository ZIP](../../archive/refs/heads/master-workshop.zip) and extract it somewhere convenient.
+2. **Locate the Root:** Open the extracted folder. Find the folder containing the `gamemodes` and `lua` directories.
+3. **Move to Addons:** Move that folder into your `garrysmod/addons/` directory. You can rename the folder to `nzombies-chronicles`.
+4. **Verify the File Structure:** Make sure your directory structure looks like this:
+
+   ```text
+   garrysmod/
+   └── addons/
+       └── nzombies-chronicles/
+           ├── gamemodes/
+           └── lua/
+           ...
+5. **Restart:** Restart Garry's Mod
+6. **Select the Gamemode:** From the main menu, select **nZombies Chronicles** in the gamemode selection menu in the bottom-right corner.
+
+
 
 ⚠️ Conflict warning:
 * Many addons **break the game**. Uninstall anything that gives errors. Stick to official and reputable addons.
