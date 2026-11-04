@@ -127,11 +127,18 @@ nzMapping:AddSaveModule("ZedSpawns", {
 		end
 		return zed_spawns
 	end,
-	loadfunc = function(data)
-		for k,v in pairs(data) do
-			nzMapping:ZedSpawn("nz_spawn_zombie_normal", v.pos, v.link, v.spawnnearplayers)
-		end
-	end,
+    loadfunc = function(data)
+        for k,v in pairs(data) do
+            -- nZR compatibility, if mismatch, the Spawner mismatch menu will show up for users, and they can choose how to proceed.
+            local mismatchtype = nil
+
+            if v.zombietype and v.zombietype ~= "none" and v.zombietype ~= "nz_zombie_walker" then
+                mismatchtype = v.zombietype
+            end
+
+            nzMapping:ZedSpawn("nz_spawn_zombie_normal", v.pos, v.link, v.spawnnearplayers, nil, nil, mismatchtype)
+        end
+    end,
 	cleanents = {"nz_spawn_zombie_normal"}
 })
 
@@ -230,11 +237,22 @@ nzMapping:AddSaveModule("PlayerSpawns", {
 		end
 		return player_spawns
 	end,
-	loadfunc = function(data)
-		for k,v in pairs(data) do
-			nzMapping:PlayerSpawn(v.pos)
-		end
-	end,
+    loadfunc = function(data)
+        for k,v in pairs(data) do
+            if istable(v) then
+                -- nZR compatibility
+                if not v.link and istable(v.tab) then
+                    local flag1 = v.tab.doorflag
+                    local flag2 = v.tab.doorflag2
+                    local flag3 = v.tab.doorflag3
+                    -- Choose whatever is valid \o/
+                    v.link = (flag1 or flag2 or flag3)
+                end
+
+                nzMapping:PlayerSpawn(v.pos, v.link)
+            end
+        end
+    end,
 	cleanents = {"player_spawns"},
 })
 
@@ -462,6 +480,22 @@ nzMapping:AddSaveModule("BlockSpawnsZombie", {
 	cleanents = {"wall_block_zombie"},
 })
 
+--[[
+nZR Compatibility
+--]]
+nzMapping:AddSaveModule("ZombieBlockSpawns", {
+    savefunc = function()
+        -- We aren't nZR, so we wouldn't save here.
+    end,
+    loadfunc = function(data)
+        for k,v in pairs(data) do
+            nzMapping:BlockSpawnZombie(v.pos, v.angle, v.model, v.flags)
+        end
+    end,
+    cleanents = {"wall_block_zombie"},
+})
+----------------
+
 nzMapping:AddSaveModule("RandomBoxSpawns", {
 	savefunc = function()
 		local randombox_spawn = {}
@@ -688,6 +722,22 @@ nzMapping:AddSaveModule("InvisWallZombies", {
 	end,
 	cleanents = {"invis_wall_zombie"},
 })
+
+--[[
+nZR Compatibility
+--]]
+nzMapping:AddSaveModule("InvisWallsZombie", {
+    savefunc = function()
+        -- We aren't nZR, so we wouldn't save here.
+    end,
+    loadfunc = function(data)
+        for k,v in pairs(data) do
+            nzMapping:CreateInvisibleWallZombie(v.pos, v.maxbound)
+        end
+    end,
+    cleanents = {"invis_wall_zombie"},
+})
+--------------------------------------------
 
 nzMapping:AddSaveModule("CreateAntiCheatExclusions", {
 	savefunc = function()

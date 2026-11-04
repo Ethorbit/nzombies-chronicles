@@ -26,6 +26,11 @@ ENT.PrintName = "Zombie"
 
 ENT.NZOnlyVisibleInCreative = true
 
+function ENT:OnSetupDataTables() -- Use this instead of SetupDataTables
+    self:NetworkVar("Bool", 1, "Mismatch")
+    self:NetworkVar("String", 1, "MismatchType")
+end
+
 function ENT:GetSpawnerData() -- A list of the enemies this spawns, and the chances for us to spawn them
     return {[nzRound:GetZombieClass()] = {chance = 100}}
 end

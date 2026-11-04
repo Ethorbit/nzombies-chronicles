@@ -146,6 +146,69 @@ function nzMapping:CheckMismatch( loader )
 	end
 end
 
+-- In nZombies Classic, nz_spawn_zombie_normal spawns nz_zombie_walker
+-- In nZC, nz_spawn_zombie_normal also spawns nz_zombie_walker
+-- In nZombies Rezzurrection, nz_spawn_zombie_normal can have a custom zombie class type
+--
+-- We need to inform users of an nZR mismatch.
+CreateMismatchCheck("Zombie Spawners", function()
+    local tbl = {}
+    for _,v in pairs(ents.FindByClass("nz_spawn_zombie_normal")) do
+        if v:GetMismatch() then
+            tbl[v:GetMismatchType()] = true
+        end
+    end
+    return tbl
+end, function(frame)
+    local pnl = vgui.Create("DPanel", frame)
+    pnl:SetPos(5,5)
+    pnl:SetSize(380, 425)
+    local properties = vgui.Create("DProperties", pnl)
+    properties:SetPos(0,0)
+    properties:SetSize(380, 420)
+
+    for mtype, _ in pairs(nzMapping.MismatchData["Zombie Spawners"]) do
+        if not mtype then continue end
+        local choice = properties:CreateRow("We use spawners instead of zombie types", mtype)
+        choice:Setup("Combo", {})
+        choice:AddChoice("Remove ...", "nz_removespawner", true)
+        nzMapping.MismatchData["Zombie Spawners"][mtype] = "nz_removespawner"
+
+        for alias,class in pairs(Spawner:GetAliasAndClasses()) do
+            choice:AddChoice(alias, class, sel)
+        end
+
+        choice.DataChanged = function(self, val)
+            nzMapping.MismatchData["Zombie Spawners"][mtype] = val
+        end
+    end
+
+    pnl.ReturnCorrectedData = function() -- Add the function to the returned panel so we can access it outside
+        net.Start("nzMappingMismatchData")
+            net.WriteString("Zombie Spawners")
+            net.WriteTable(nzMapping.MismatchData["Zombie Spawners"])
+        net.SendToServer()
+        nzMapping.MismatchData["Zombie Spawners"] = nil -- Clear the data
+    end
+
+    return pnl
+end, function(data)
+    for _,v in pairs(ents.FindByClass("nz_spawn_zombie_normal")) do
+        if not v:GetMismatchType() then continue end
+
+        local chosen = data[v:GetMismatchType()]
+        if not chosen then continue end
+
+        if chosen ~= "nz_removespawner" then
+            -- Put a valid spawner in its place
+            nzMapping:ZedSpawn(chosen, v:GetPos(), v:GetLink(), v:GetSpawnNearPlayers(), nil, nil)
+        end
+
+        -- Remove the mismatched spawner
+        v:Remove()
+    end
+end)
+
 CreateMismatchCheck("Wall Buys", function()
 	local tbl = {}
 	for k,v in pairs(ents.FindByClass("wall_buys")) do

@@ -32,7 +32,7 @@ function nzMapping:ZedSpawnerRadiusEditor(radius, has_mp_radius, mp_radius, pos)
 	return ent
 end
 
-function nzMapping:ZedSpawn(class, pos, link, spawnnearplayers, customsettings, ply)
+function nzMapping:ZedSpawn(class, pos, link, spawnnearplayers, customsettings, ply, mismatchtype)
 	-- if (true) then
 	-- 	nzMapping:PropBuy(pos, Angle(0,0,0), "models/nz_zombie/zombie_hellhound.mdl", nil, ply)
 	-- return end
@@ -42,6 +42,11 @@ function nzMapping:ZedSpawn(class, pos, link, spawnnearplayers, customsettings, 
 	ent:SetModel("models/nz_zombie/zombie_hellhound.mdl")
 	ent:SetPos( pos )
 	ent:Spawn()
+
+    if mismatchtype then
+        ent:SetMismatch(true)
+        ent:SetMismatchType(mismatchtype)
+    end
 
 	if (customsettings and ent.SetCustomSettings) then
 		ent:SetCustomSettings(customsettings)
