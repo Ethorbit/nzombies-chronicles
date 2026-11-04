@@ -58,9 +58,10 @@ Server List → **nZombies Chronicles** → nZC
 [![Video #9](https://img.youtube.com/vi/AElNIpRnzBw/mqdefault.jpg)](https://youtu.be/AElNIpRnzBw) [![Video #10](https://img.youtube.com/vi/9jK7QX0dzA8/mqdefault.jpg)](https://youtu.be/9jK7QX0dzA8)
 
 ## Download
-#### Missing Content
-
-You need to install the [nZombies Chronicles Content Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3802409789)
+#### Workshop Requirements
+* Subscribe to [nZombies Chronicles Content Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3802409789)
+* Subscribe to [nZombies Chronicles TFA Base](https://steamcommunity.com/sharedfiles/filedetails/?id=3833325005)
+* Unsubscribe from [the original TFA Base](https://steamcommunity.com/sharedfiles/filedetails/?id=2840031720), if you have it.
 
 #### Steps
 Follow these steps to ensure the gamemode mounts correctly.
