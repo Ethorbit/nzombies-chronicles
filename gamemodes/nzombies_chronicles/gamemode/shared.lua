@@ -21,7 +21,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 DeriveGamemode("nzombies")
 
-GM.Name = "nZombies"
+GM.Name = "nZombies Chronicles"
 GM.Author = "Ethorbit, Alig96, Zet0r, Lolle"
 GM.Email = "N/A"
 GM.Website = "N/A"
