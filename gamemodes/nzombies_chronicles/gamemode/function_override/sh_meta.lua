@@ -547,24 +547,24 @@ else
 	end
 
     -- Auto weapon reloading
-    local autoReload = GetConVar("nz_weapon_auto_reload")
-    local nextReload = 0
-    hook.Add("CreateMove", "NZAutoReload", function(cmd)
-        local wep = LocalPlayer():GetActiveWeapon()
-        if (IsValid(wep)) then
-            local clip = wep:Clip1()
-            if (isnumber(clip) and clip - 1 < 0) then -- Fired last shot
-                if (isfunction(wep.GetStatus) and isnumber(wep:GetStatus()) and wep:GetStatus() == 5) then return end -- Already reloading
-                if (isfunction(wep.Ammo1) and wep:Ammo1() == 0) then return end -- Can't reload, there's no ammo!
-                if (wep.Primary and (!wep.Primary.ClipSize or isnumber(wep.Primary.ClipSize) and wep.Primary.ClipSize <= 0)) then return end -- We don't need to ever reload this
-                if autoReload:GetBool() and CurTime() > nextReload then -- Auto Reload option enabled
-                    if not game.SinglePlayer() then -- I hate Garry's Mod
-                        cmd:SetButtons(bit.bor(cmd:GetButtons(), IN_RELOAD))
-                    end
-                end
-            end
-        end
-    end)
+    --local autoReload = GetConVar("nz_weapon_auto_reload")
+    --local nextReload = 0
+    --hook.Add("CreateMove", "NZAutoReload", function(cmd)
+    --    local wep = LocalPlayer():GetActiveWeapon()
+    --    if (IsValid(wep)) then
+    --        local clip = wep:Clip1()
+    --        if (isnumber(clip) and clip - 1 < 0) then -- Fired last shot
+    --            if (isfunction(wep.GetStatus) and isnumber(wep:GetStatus()) and wep:GetStatus() == 5) then return end -- Already reloading
+    --            if (isfunction(wep.Ammo1) and wep:Ammo1() == 0) then return end -- Can't reload, there's no ammo!
+    --            if (wep.Primary and (!wep.Primary.ClipSize or isnumber(wep.Primary.ClipSize) and wep.Primary.ClipSize <= 0)) then return end -- We don't need to ever reload this
+    --            if autoReload:GetBool() and CurTime() > nextReload then -- Auto Reload option enabled
+    --                if not game.SinglePlayer() then -- I hate Garry's Mod
+    --                    cmd:SetButtons(bit.bor(cmd:GetButtons(), IN_RELOAD))
+    --                end
+    --            end
+    --        end
+    --    end
+    --end)
 
 	-- local function OverrideTheCalcView()
 	--     if GAMEMODE and isfunction(GAMEMODE.CalcView) then
