@@ -1,6 +1,6 @@
 ## 🛑 Development PAUSED for public use!
 
-Due to nZombies Rezzurrection stealing our code and not giving any credit, we've decided to **keep changes exclusive to the [servers](https://nzcservers.com)** for the time being.
+For the time being, we're **keeping further development exclusive to our** [servers](https://nzcservers.com).
 
 # [![Icon](readme/icon.png)](https://nzcservers.com) nZombies Chronicles
  [Download](#download) | [Play the Server](#server-usage)
