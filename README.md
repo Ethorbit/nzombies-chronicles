@@ -118,6 +118,13 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 ```
 
 ### IN PLAIN ENGLISH
-You're free to use, modify, and share this work. Just preserve the original credits, include the license, and release your changes under the same license.
 
-If you cannot comply with these requirements, please do not use this gamemode's code.
+You're free to use, modify, and share this addon!
+
+Just remember a few things:
+1. Give credit to the original creators.
+2. Keep the copyright notices and license included.
+3. If you make changes, let others know what you changed.
+4. If you release your modified version, release it under the same license (GPLv3 or later)
+
+If you can't follow the license guidelines, please do not use this gamemode's code.
