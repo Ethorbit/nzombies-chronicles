@@ -508,10 +508,10 @@ if CLIENT then
 								self2.Msg:SetWrap(true)
 								self2.Msg:SetTextColor(Color(100,100,100))
 							end
-							if !GetConVar("nz_configloader_fetchworkshop"):GetBool() then
-								self2.Msg:SetText("Set 'nz_configloader_fetchworkshop' to 1 to be able to load metadata from the config's workshop page.")
-								self2.NoLoad = true
-							elseif !v.workshop and !v.official then
+							--if !GetConVar("nz_configloader_fetchworkshop"):GetBool() then
+							--	self2.Msg:SetText("Set 'nz_configloader_fetchworkshop' to 1 to be able to load metadata from the config's workshop page.")
+							--	self2.NoLoad = true
+							if !v.workshop and !v.official then
 								if IsLocalCopy(v.name) then
 									self2.Msg:SetText("Local copy of "..v.name..".")
 								else
