@@ -18,7 +18,6 @@ ITEMS_TO_REMOVE=(
     "README.md"
     "LICENSE.txt"
     "GPL-LICENSE.template"
-    "gamemodes/nzombies_chronicles/officialconfigs"
     "gamemodes/nzombies_chronicles/gamemode/base.fgd"
     "gamemodes/nzombies_chronicles/gamemode/nzombies.fgd"   
 )

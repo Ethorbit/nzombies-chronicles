@@ -276,8 +276,8 @@ function nzRound:End()
 			net.Broadcast()
 		end
 		nzNotifications:PlaySound("nz/round/game_over_-1.mp3", 21)
-	elseif nzMapping.OfficialConfig then
-		nzNotifications:PlaySound("nz/round/game_over_5.mp3", 21)
+	-- elseif nzMapping.OfficialConfig then
+	-- 	nzNotifications:PlaySound("nz/round/game_over_5.mp3", 21)
 	else
 		--nzNotifications:PlaySound("nz/round/game_over_4.mp3", 21)
 		nzSounds:Play("GameEnd")

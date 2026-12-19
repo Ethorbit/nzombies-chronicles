@@ -227,21 +227,21 @@ if CLIENT then
 		local selectedconfig
 		local hoveredpanel
 
-		if data.officialconfigs then
-			for k,v in pairs(data.officialconfigs) do
-				local name = string.Explode(";", string.StripExtension(v))
-				local map, configname, workshopid = name[1], name[2], name[3]
-				if name[2] then
-					local config = {}
-					config.map = string.sub(map, 4)
-					config.name = configname
-					config.config = v
-					config.official = true
-					if workshopid then config.workshopid = workshopid end
-					table.insert(configs, config)
-				end
-			end
-		end
+		-- if data.officialconfigs then
+		-- 	for k,v in pairs(data.officialconfigs) do
+		-- 		local name = string.Explode(";", string.StripExtension(v))
+		-- 		local map, configname, workshopid = name[1], name[2], name[3]
+		-- 		if name[2] then
+		-- 			local config = {}
+		-- 			config.map = string.sub(map, 4)
+		-- 			config.name = configname
+		-- 			config.config = v
+		-- 			config.official = true
+		-- 			if workshopid then config.workshopid = workshopid end
+		-- 			table.insert(configs, config)
+		-- 		end
+		-- 	end
+		-- end
 		if data.configs then
 			for k,v in pairs(data.configs) do
 				local name = string.Explode(";", string.StripExtension(v))
@@ -342,11 +342,11 @@ if CLIENT then
 					OldConfigs:AddLine(v)
 				end
 			end
-			if data.officialconfigs then
-				for k,v in pairs(data.officialconfigs) do
-					OldConfigs:AddLine(v)
-				end
-			end
+			-- if data.officialconfigs then
+			-- 	for k,v in pairs(data.officialconfigs) do
+			-- 		OldConfigs:AddLine(v)
+			-- 	end
+			-- end
 			OldConfigs.OnRowSelected = function(self, index, row)
 				selectedconfig = row:GetValue(1)
 				SubmitButton:SetText( "                                Load config\nWarning: May not work properly without changing map" )
@@ -459,7 +459,7 @@ if CLIENT then
 				configlocation:SetURL("http://steamcommunity.com/sharedfiles/filedetails/?id="..v.workshopid)
 				-- It isn't underlined? :(
 			end
-			configlocation:SetText(v.workshop and "Workshop" or v.official and "Official" or "Local")
+			configlocation:SetText(v.workshop and "Workshop" or "Local") --or v.official and "Official" or "Local")
 			configlocation:SetTextColor(v.workshop and Color(150, 20, 100) or v.official and Color(255,0,0) or Color(20, 20, 200))
 			configlocation:SizeToContents()
 			configlocation:SetPos(360 - configlocation:GetWide(), 26)

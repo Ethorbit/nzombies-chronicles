@@ -150,15 +150,15 @@ function nzMapping:LoadConfig( name, loader )
 
 	local filepath = "nz/" .. name
 	local location = "DATA"
-	local official = false
+	--local official = false
 
 	if string.GetExtensionFromFilename(name) == "lua" then
-		if file.Exists("gamemodes/nzombies/officialconfigs/"..name, "GAME") then
-			location, filepath = "GAME", "gamemodes/nzombies/officialconfigs/"..name
-			official = true
-		else
-			location = "LUA"
-		end
+		-- if file.Exists("gamemodes/nzombies/officialconfigs/"..name, "GAME") then
+		-- 	location, filepath = "GAME", "gamemodes/nzombies/officialconfigs/"..name
+		-- 	official = true
+		-- else
+		location = "LUA"
+		-- end
 	end
 
 	if file.Exists( filepath, location )then
@@ -262,7 +262,7 @@ function nzMapping:LoadConfig( name, loader )
 
 		-- Set the current config name, we will use this to load scripts via mismatch window
 		nzMapping.CurrentConfig = configname
-		nzMapping.OfficialConfig = official
+		--nzMapping.OfficialConfig = official
 		nzMapping.ConfigFile = name
 
 		if !nzRound:InState(ROUND_CREATE) then
@@ -433,7 +433,7 @@ function nzMapping:GetConfigs()
 	local tbl = {}
 	tbl.configs = file.Find( "nz/nz_*", "DATA" )
 	tbl.workshopconfigs = file.Find( "nz/nz_*", "LUA" )
-	tbl.officialconfigs = file.Find("gamemodes/nzombies/officialconfigs/*", "GAME")
+	-- tbl.officialconfigs = file.Find("gamemodes/nzombies/officialconfigs/*", "GAME")
 
 	return tbl
 end
