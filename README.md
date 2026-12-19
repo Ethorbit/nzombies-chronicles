@@ -1,6 +1,7 @@
 ## 🛑 Public Development PAUSED!
 
 For the time being, we're keeping further development exclusive to our [servers](https://nzcservers.com).
+
 **Only game-breaking bugs will be fixed.**
 
 # [![Icon](readme/icon.png)](https://nzcservers.com) nZombies Chronicles
