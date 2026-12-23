@@ -65,9 +65,9 @@ Server List → **nZombies Chronicles** → nZC
 
 ## Download
 #### Workshop Requirements
-* Subscribe to [nZombies Chronicles Content Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3802409789)
-* Subscribe to [nZombies Chronicles TFA Base](https://steamcommunity.com/sharedfiles/filedetails/?id=3833325005)
-* Unsubscribe from [the original TFA Base](https://steamcommunity.com/sharedfiles/filedetails/?id=2840031720), if you have it.
+* **Disable other nZombies gamemodes** (Only one can be active)
+* Subscribe to all [Required Items](https://steamcommunity.com/sharedfiles/filedetails/?id=3793206336)
+* Unsubscribe from [the original TFA Base](https://steamcommunity.com/sharedfiles/filedetails/?id=2840031720) (if you have it)
 
 #### Steps
 Follow these steps to ensure the gamemode mounts correctly.
