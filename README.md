@@ -1,10 +1,10 @@
 ## 🛑 Public Development PAUSED!
 
-For the time being, we're keeping further development exclusive to our [servers](https://nzcservers.com).
+For the time being, we're keeping further development exclusive to our [servers](https://nzombies.com/servers).
 
 **Only game-breaking bugs will be fixed.**
 
-# [![Icon](readme/icon.png)](https://nzcservers.com) nZombies Chronicles
+# [![Icon](readme/icon.png)](https://nzombies.com) nZombies Chronicles
 
 **Relive the golden age of CoD Zombies in the Half-Life universe!**
 
@@ -39,7 +39,7 @@ For the time being, we're keeping further development exclusive to our [servers]
 ## Server Usage
 nZombies Chronicles powers the official **nZC** servers, which first opened in 2020. It has ranked #1, receiving over 10,000 unique players!
 
-##### [Website](https://nzcservers.com) | [Discord](https://discord.gg/Xmmvb55AjZ)
+##### [Website](https://nzombies.com) | [Discord](https://discord.gg/Xmmvb55AjZ)
 
 ##### Join via the server browser:
 
@@ -47,11 +47,11 @@ Server List → **nZombies Chronicles** → nZC
 
 ##### Or connect via the IP:
 
-`play.nzcservers.com:27018`
+`play.nzombies.com:27018`
 
 <br />
 
-![YouTube Header Icon](https://site.nzcservers.com/nzombies/include/thumbnails/youtube-header.png)
+![YouTube Header Icon](https://nzombies.com/include/thumbnails/youtube-header.png)
 
 [![Video](https://img.youtube.com/vi/TYadzB2K8Hk/mqdefault.jpg)](https://youtu.be/TYadzB2K8Hk) [![Video #2](https://img.youtube.com/vi/nAnIhMNTwvQ/mqdefault.jpg)](https://youtu.be/nAnIhMNTwvQ)
 
