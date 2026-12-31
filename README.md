@@ -103,7 +103,7 @@ If you are a developer, please [read the guide on how to properly support the ga
 Copyright (C) 2014-2015 Alig96
 Copyright (C) 2015-2017 Zet0rz
 Copyright (C) 2016-2017 lolleko
-Copyright (C) 2020-2026 Ethorbit
+Copyright (C) 2020-2027 Ethorbit
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
